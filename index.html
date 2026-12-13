@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f8">
+  <meta name="description" content="Интерактивная прогулка по Неве: Эрмитаж, Стрелка Васильевского острова и Петропавловская крепость.">
+  <title>По Неве — Петербург с воды</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#route">Перейти к маршруту</a>
+  <header class="header wrap">
+    <a class="brand" href="#top" aria-label="По Неве — на главную">
+      <svg viewBox="0 0 42 38" aria-hidden="true"><path d="M3 11q5-7 11 0t12 0 12 0M3 20q5-7 11 0t12 0 12 0M3 29q5-7 11 0t12 0 12 0"/></svg>
+      <span>По Неве<span class="brand-caption">речной путеводитель</span></span>
+    </a>
+    <nav aria-label="Навигация по странице"><a href="#route">Маршрут</a><a href="#places">Достопримечательности</a></nav>
+    <span class="city-label"><span></span> Санкт-Петербург</span>
+  </header>
+
+  <main id="top">
+    <section class="intro wrap" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span></span> ГОРОД В ДРУГОМ РАКУРСЕ</p>
+        <h1 id="page-title">Петербург<br><em>с воды</em></h1>
+        <p class="intro-description">Дворцы, острова и золотые шпили.<br>Откройте знакомый город с Невы.</p>
+        <a class="primary-link" href="#route">Исследовать маршрут <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="intro-photo">
+        <img src="assets/hermitage.jpg" alt="Зелёно-белый фасад Зимнего дворца со стороны Невы" fetchpriority="high" width="1280" height="459">
+        <div class="photo-shade"></div>
+        <div class="photo-top"><span>НЕВСКАЯ ПАНОРАМА</span><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 2v38M2 21h38M8 8l26 26M34 8 8 34"/></svg></div>
+        <div class="photo-bottom"><span>Три точки притяжения<br><strong>на берегах одной реки</strong></span><a href="#route" aria-label="Открыть схему маршрута">↓</a></div>
+      </div>
+    </section>
+
+    <section class="route-section wrap" id="route" aria-labelledby="route-title">
+      <div class="section-heading"><div><p class="eyebrow">ВАША РЕЧНАЯ ПРОГУЛКА</p><h2 id="route-title">Следуйте за Невой</h2></div><p class="section-note">Выберите точку на схеме,<br>чтобы узнать её историю.</p></div>
+      <ol class="route-tabs" aria-label="Точки маршрута">
+        <li><button type="button" class="route-tab active" data-stop="0" aria-pressed="true"><span class="tab-number">01</span><span>Эрмитаж</span><span class="tab-arrow" aria-hidden="true">↗</span></button></li>
+        <li><button type="button" class="route-tab" data-stop="1" aria-pressed="false"><span class="tab-number">02</span><span>Стрелка Васильевского острова</span><span class="tab-arrow" aria-hidden="true">↗</span></button></li>
+        <li><button type="button" class="route-tab" data-stop="2" aria-pressed="false"><span class="tab-number">03</span><span>Петропавловская крепость</span><span class="tab-arrow" aria-hidden="true">↗</span></button></li>
+      </ol>
+
+      <div class="experience">
+        <div class="map-panel" aria-label="Интерактивная схема маршрута по Неве">
+          <div class="map-caption"><span class="map-status"><i></i> СХЕМА МАРШРУТА</span><span>Без масштаба</span></div>
+          <div class="map-canvas">
+            <svg class="river-map" viewBox="0 0 1000 650" role="img" aria-labelledby="map-title map-desc">
+              <title id="map-title">Маршрут: Эрмитаж, Стрелка Васильевского острова, Петропавловская крепость</title>
+              <desc id="map-desc">Условная схема берегов Невы. Точки маршрута выбираются кнопками поверх схемы или в списке над ней.</desc>
+              <defs>
+                <pattern id="river-lines" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M0 22h12m14 0h8" stroke="#b6d2de" stroke-width="1" opacity=".38"/></pattern>
+                <pattern id="blocks" width="58" height="55" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)"><rect x="8" y="7" width="39" height="35" rx="5" fill="none" stroke="#e1e5df" stroke-width="2"/></pattern>
+                <filter id="building-shadow"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1b4655" flood-opacity=".09"/></filter>
+              </defs>
+              <rect width="1000" height="650" fill="#dcecf2"/>
+              <rect width="1000" height="650" fill="url(#river-lines)"/>
+              <path class="land" d="M0 0H1000V170C890 171 835 122 741 106C622 86 580 68 476 88C330 119 197 56 0 111Z"/>
+              <path class="land" d="M0 158C112 170 229 251 341 323Q372 343 352 364C270 425 131 440 0 434Z"/>
+              <path d="M0 158C112 170 229 251 341 323Q372 343 352 364C270 425 131 440 0 434Z" fill="url(#blocks)"/>
+              <path class="land" d="M0 650H1000V405C848 402 773 422 653 457C485 505 359 564 0 615Z"/>
+              <path d="M0 650H1000V405C848 402 773 422 653 457C485 505 359 564 0 615Z" fill="url(#blocks)"/>
+              <path class="land fortress-island" d="M490 198Q545 142 629 149L755 179L814 223L768 270L653 287L544 260Z"/>
+              <path d="M523 207L571 174L632 179L651 168L694 192L748 193L777 225L741 250L681 250L652 268L608 246L560 244Z" fill="#e3e5d6" stroke="#bec8b9" stroke-width="3"/>
+              <path d="M571 204h117m-92 20h82" stroke="#b4c0ac" stroke-width="3"/>
+              <path d="M564 180l-17-48m172 43 23-38" stroke="#c5cfbf" stroke-width="8"/>
+              <g class="park"><ellipse cx="288" cy="337" rx="47" ry="29"/><circle cx="516" cy="208" r="9"/><circle cx="766" cy="227" r="8"/><ellipse cx="851" cy="447" rx="62" ry="16" transform="rotate(-10 851 447)"/></g>
+              <g stroke="#c4d0d1" stroke-width="16"><path d="M331 382l113 157"/><path d="M369 288l111-116"/></g>
+              <g stroke="#f9faf7" stroke-width="8"><path d="M331 382l113 157"/><path d="M369 288l111-116"/></g>
+              <g class="map-text"><text x="115" y="260" transform="rotate(12 115 260)">ВАСИЛЬЕВСКИЙ</text><text x="156" y="285" transform="rotate(12 156 285)">ОСТРОВ</text><text x="604" y="85">ПЕТРОГРАДСКАЯ СТОРОНА</text><text x="580" y="608">ЦЕНТРАЛЬНЫЙ РАЙОН</text></g>
+              <text class="river-name" x="735" y="367" transform="rotate(-13 735 367)">Н Е В А</text>
+              <text class="small-map-text" x="58" y="142" transform="rotate(8 58 142)">Малая Нева</text>
+              <text class="small-map-text" x="384" y="494" transform="rotate(54 384 494)">Дворцовый мост</text>
+              <path class="route-underlay" d="M600 438C524 425 469 399 400 383C360 373 359 344 411 320C483 289 565 288 640 274"/>
+              <path class="route-pending" d="M600 438C524 425 469 399 400 383C360 373 359 344 411 320C483 289 565 288 640 274"/>
+              <path id="route-segment-1" class="route-complete" d="M600 438C524 425 469 399 400 383C380 378 369 368 373 354"/>
+              <path id="route-segment-2" class="route-complete" d="M373 354C376 341 390 330 411 320C483 289 565 288 640 274"/>
+              <g class="palace-building" filter="url(#building-shadow)" transform="translate(530 476) rotate(-13)"><rect x="0" y="0" width="124" height="46" rx="3" fill="#d7ddd1" stroke="#b5c1b1" stroke-width="2"/><rect x="22" y="8" width="80" height="29" fill="#f4f4e9"/><path d="M9 10v27m105-27v27M0 23h21m81 0h22" stroke="#b5c1b1" stroke-width="3"/></g>
+              <g transform="translate(260 306) rotate(10)" filter="url(#building-shadow)"><rect width="60" height="31" rx="2" fill="#e6dfcc" stroke="#c1baa7" stroke-width="2"/><path d="M0 0l30-13L60 0M8 6v18m11-18v18m11-18v18m11-18v18m11-18v18" stroke="#c1baa7" fill="none" stroke-width="2"/></g>
+              <g transform="translate(620 188)" stroke="#baa578" fill="#d6c59a" stroke-width="2"><path d="M-8 43V12h16v31M-13 12h26L0 0Z"/><path d="M0 0v-44"/><circle cy="-45" r="2"/></g>
+            </svg>
+            <button type="button" class="map-marker marker-0 active" data-stop="0" aria-label="Точка 1 — Эрмитаж" aria-pressed="true"><span class="pin">1</span><span class="pin-label">Эрмитаж</span></button>
+            <button type="button" class="map-marker marker-1" data-stop="1" aria-label="Точка 2 — Стрелка Васильевского острова" aria-pressed="false"><span class="pin">2</span><span class="pin-label">Стрелка В.О.</span></button>
+            <button type="button" class="map-marker marker-2" data-stop="2" aria-label="Точка 3 — Петропавловская крепость" aria-pressed="false"><span class="pin">3</span><span class="pin-label">Петропавловская<br>крепость</span></button>
+            <div class="compass" aria-label="Север сверху"><span>С</span><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 3 26 33 16 26 6 33Z"/></svg></div>
+          </div>
+          <div class="map-legend"><span><i class="legend-current"></i>Текущая точка</span><span><i class="legend-route"></i>Пройденный участок</span><span class="map-count" id="map-count">01 / 03</span></div>
+        </div>
+
+        <article class="place-card" id="place-card" aria-labelledby="place-title">
+          <div class="card-photo"><img id="place-image" src="assets/hermitage.jpg" alt="Зимний дворец с Невы" width="1280" height="459"><span class="card-photo-number" id="card-photo-number">01</span><a class="image-credit" id="image-credit" href="https://commons.wikimedia.org/wiki/File:Winter_Palace_Panorama_4.jpg" target="_blank" rel="noopener noreferrer">Фото: Алексей Фёдоров ↗</a></div>
+          <div class="card-content">
+            <div class="card-kicker"><span id="place-category">ДВОРЦОВАЯ НАБЕРЕЖНАЯ</span><span id="place-step">ТОЧКА 01</span></div>
+            <h3 id="place-title">Эрмитаж</h3>
+            <p class="place-subtitle" id="place-subtitle">Парадный фасад Петербурга</p>
+            <p class="place-description" id="place-description">С Невы открывается вид на Зимний дворец — часть Главного музейного комплекса Эрмитажа. Его зелёно-белый фасад с колоннами и скульптурами стал одним из узнаваемых образов города.</p>
+            <div class="place-fact"><span class="fact-icon" aria-hidden="true">✧</span><p id="place-fact">Зимний дворец построен в 1754–1762 годах по проекту Бартоломео Растрелли.</p></div>
+            <a class="source-link" id="place-source" href="https://hermitagemuseum.org/explore/buildings/building_4" target="_blank" rel="noopener noreferrer">Об объекте на официальном сайте <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="card-navigation"><button id="previous-stop" class="arrow-button" type="button" aria-label="Предыдущая точка" disabled>←</button><span id="card-position" aria-live="polite">Эрмитаж · 1 из 3</span><button id="next-stop" class="arrow-button" type="button" aria-label="Следующая точка">→</button></div>
+        </article>
+      </div>
+      <p class="route-hint"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m7 3 9 8-5 1-2 5Z"/></svg> Нажимайте на метки или переключайте точки стрелками</p>
+    </section>
+
+    <section class="places-section wrap" id="places" aria-labelledby="places-title">
+      <div class="section-heading"><div><p class="eyebrow">НА БЕРЕГАХ МАРШРУТА</p><h2 id="places-title">Город в трёх историях</h2></div><span class="places-total">01 — 03</span></div>
+      <div class="places-grid">
+        <button class="place-preview" type="button" data-stop="0"><div class="preview-image"><img src="assets/hermitage.jpg" width="1280" height="459" alt="Зимний дворец" loading="lazy"><span>01</span></div><div class="preview-title"><h3>Эрмитаж</h3><span aria-hidden="true">↗</span></div><p>Зимний дворец со стороны Невы</p></button>
+        <button class="place-preview" type="button" data-stop="1"><div class="preview-image"><img src="assets/spit.jpg" width="1280" height="853" alt="Панорама Стрелки Васильевского острова" loading="lazy"><span>02</span></div><div class="preview-title"><h3>Стрелка Васильевского острова</h3><span aria-hidden="true">↗</span></div><p>Биржа и Ростральные колонны</p></button>
+        <button class="place-preview" type="button" data-stop="2"><div class="preview-image"><img src="assets/fortress.jpg" width="1600" height="229" alt="Петропавловская крепость с реки" loading="lazy"><span>03</span></div><div class="preview-title"><h3>Петропавловская крепость</h3><span aria-hidden="true">↗</span></div><p>Заячий остров и начало истории города</p></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap"><a class="footer-name" href="#top">По Неве <span>Санкт-Петербург с воды</span></a><details class="credits"><summary>Источники и фотографии</summary><div class="credits-content"><p>Описания: <a href="https://hermitagemuseum.org/explore/buildings/building_4" target="_blank" rel="noopener noreferrer">Государственный Эрмитаж</a>, <a href="https://visit-petersburg.ru/leisure/places/strelka-vasilevskogo-ostrova/" target="_blank" rel="noopener noreferrer">Visit Petersburg</a>, <a href="https://spbmuseum.ru/themuseum/museum_complex/peterpaul_fortress/ppk.php?lang_ui=ru" target="_blank" rel="noopener noreferrer">Музей истории Санкт-Петербурга</a>.</p><p>Зимний дворец: © Алексей Фёдоров, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Стрелка: <a href="https://commons.wikimedia.org/wiki/File:Spb_06-2017_img01_Spit_of_Vasilievsky_Island.jpg" target="_blank" rel="noopener noreferrer">А.Савин, Википедия</a>, <a href="https://artlibre.org/licence/lal/en/" target="_blank" rel="noopener noreferrer">Free Art License</a>. Крепость: <a href="https://commons.wikimedia.org/wiki/File:Петропавловская_крепость,_панорама.jpg" target="_blank" rel="noopener noreferrer">Комова Анастасия, Wikimedia Commons</a>, CC BY-SA 4.0. Фотографии уменьшены; в карточках показывается фрагмент.</p></div></details><a class="back-top" href="#top" aria-label="Вернуться наверх">↑</a></footer>
+  <noscript><p class="noscript-note">Для переключения точек на схеме включите JavaScript. Фотографии всех трёх достопримечательностей доступны ниже.</p></noscript>
+</body>
+</html>
